@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول الطلاب | مستر ملاك فارس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+        .login-card h2 { color: #1a2a6c; margin-bottom: 5px; }
+        .login-card p { color: #666; font-size: 14px; margin-bottom: 25px; }
+        
+        .input-box {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .input-box label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+        .input-box input, .input-box select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .input-box input:focus, .input-box select:focus { border-color: #3498db; }
+        
+        .btn-next {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-next:hover { background: #3498db; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <i class="fas fa-user-graduate" style="font-size: 50px; color: #1a2a6c; margin-bottom: 15px;"></i>
+    <h2>مرحباً بك</h2>
+    <p>سجل بياناتك لدخول منصة الرياضيات</p>
+
+    <div class="input-box">
+        <label>رقم الهاتف</label>
+        <input type="tel" id="phone" placeholder="01XXXXXXXXX" required>
+    </div>
+
+    <div class="input-box">
+        <label>السنة الدراسية</label>
+        <select id="grade">
+            <option value="grade1.html">الصف الأول الثانوي</option>
+            <option value="grade2.html">الصف الثاني الثانوي</option>
+            <option value="grade3.html">الصف الثالث الثانوي</option>
+        </select>
+    </div>
+
+    <button class="btn-next" onclick="handleLogin()">
+        التالي <i class="fas fa-arrow-left"></i>
+    </button>
+</div>
+
+<script>
+    function handleLogin() {
+        const phone = document.getElementById('phone').value;
+        const targetPage = document.getElementById('grade').value;
+
+        // فحص بسيط لرقم التليفون
+        if (phone.length < 11) {
+            alert("يرجى إدخال رقم هاتف صحيح مكون من 11 رقم");
+            return;
+        }
+
+        // التوجه لصفحة السنة المختارة
+        window.location.href = targetPage;
+    }
+</script>
+
+</body>
+</html>
